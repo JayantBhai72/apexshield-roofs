@@ -1,0 +1,2163 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex Shield Roofing | Licensed Residential & Commercial Roofing in Central Texas</title>
+  <meta name="description" content="GAF Master Elite & Owens Corning Preferred roofing contractor serving Greater Austin & Central Texas. 24/7 emergency storm repair, full roof replacements, standing seam metal, and free drone inspections." />
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" /></noscript>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            slateNavy: '#0F172A',
+            charcoalSteel: '#1E293B',
+            safetyAmber: '#EA580C',
+            safetyAmberBright: '#F97316',
+          },
+          boxShadow: {
+            'glass-dark': '0 20px 50px -12px rgba(2, 6, 23, 0.55), inset 0 1px 0 0 rgba(255, 255, 255, 0.14)',
+            'glass-pill': '0 12px 32px -8px rgba(15, 23, 42, 0.45), inset 0 1px 0 0 rgba(255, 255, 255, 0.16)',
+            'card-elevated': '0 10px 30px -10px rgba(15, 23, 42, 0.08)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Native IntersectionObserver animations (zero external animation script overhead) -->
+
+  <style>
+    /* Custom architectural textures, glassmorphism tokens, and range slider polish */
+    :root {
+      --navy: #0F172A;
+      --steel: #1E293B;
+      --amber: #EA580C;
+      --amber-bright: #F97316;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    }
+
+    /* Selective Glassmorphism Surfaces */
+    .glass-nav-pill {
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .glass-nav-scrolled {
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-color: rgba(249, 115, 22, 0.35);
+      box-shadow: 0 16px 40px -10px rgba(2, 6, 23, 0.65);
+    }
+
+    .glass-hero-card {
+      background: linear-gradient(155deg, rgba(30, 41, 59, 0.74) 0%, rgba(15, 23, 42, 0.86) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .glass-tag {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    /* Architectural Shingle / Ridge Roof Pattern Background */
+    .hero-architectural-bg {
+      background-color: #0B1120;
+      background-image:
+        radial-gradient(circle at 75% 22%, rgba(234, 88, 12, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 18% 80%, rgba(30, 58, 138, 0.25) 0%, transparent 50%),
+        linear-gradient(180deg, rgba(11, 17, 32, 0.78) 0%, rgba(15, 23, 42, 0.92) 65%, #0F172A 100%);
+    }
+
+    .shingle-grid-overlay {
+      background-size: 56px 28px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    }
+
+    /* Custom Range Input Styling for Roof Cost Estimator */
+    input[type="range"].roof-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 9999px;
+      background: #E2E8F0;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].roof-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #EA580C;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.45);
+      cursor: grab;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    input[type="range"].roof-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+      background: #F97316;
+    }
+
+    input[type="range"].roof-slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #EA580C;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.45);
+      cursor: grab;
+    }
+
+    /* Before / After Comparison Slider Mechanics */
+    .ba-container {
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+    }
+
+    /* Roof Anatomy SVG Transition */
+    .roof-layer-group {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease, opacity 0.35s ease;
+      cursor: pointer;
+    }
+
+    .roof-layer-group.is-active {
+      transform: translateY(-8px);
+      filter: drop-shadow(0 10px 18px rgba(249, 115, 22, 0.38));
+    }
+
+    /* Subtle pulse for 24/7 dispatch indicator */
+    @keyframes dispatchPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.35); }
+    }
+    .dispatch-dot {
+      animation: dispatchPulse 2s infinite ease-in-out;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .dispatch-dot,
+      .roof-layer-group {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-orange-600 selection:text-white">
+
+  <!-- Skip to Main Content for Keyboard Accessibility -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-xl focus:bg-orange-600 focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg">
+    Skip to main content
+  </a>
+
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY TOP UTILITY BAR & GLASSMORPHISM NAVIGATION PILL             -->
+  <!-- ===================================================================== -->
+  <header class="fixed top-0 inset-x-0 z-50 transition-all duration-300" id="site-header">
+    <!-- Top Utility Bar -->
+    <div class="bg-slate-950/95 text-slate-200 border-b border-white/10 text-xs">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-3 sm:gap-5 truncate">
+          <span class="inline-flex items-center gap-2 font-semibold text-orange-400 shrink-0">
+            <span class="w-2 h-2 rounded-full bg-orange-500 dispatch-dot" aria-hidden="true"></span>
+            24/7 Storm &amp; Leak Dispatch
+          </span>
+          <span class="hidden md:inline-flex items-center gap-1.5 text-slate-300">
+            <svg class="w-3.5 h-3.5 text-orange-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            Serving Greater Austin &amp; Central Texas
+          </span>
+          <span class="hidden lg:inline-block text-slate-400">TX License #RCAT-88412 • Fully Bonded &amp; Insured</span>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <a href="tel:+15125550194" class="inline-flex items-center gap-1.5 font-bold text-white hover:text-orange-400 transition-colors" aria-label="Call Apex Shield Roofing at (512) 555-0194">
+            <svg class="w-3.5 h-3.5 text-orange-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+            </svg>
+            <span>(512) 555-0194</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Glass Navigation Pill -->
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-2.5 sm:pt-3">
+      <nav id="glass-nav" aria-label="Primary Navigation" class="glass-nav-pill rounded-2xl px-4 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between transition-all duration-300">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 rounded-xl">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-orange-500 to-orange-700 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+            <!-- Custom Architectural Roof Ridge SVG Icon -->
+            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-8 9 8" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 14l5-4.5L17 14" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12v7a1 1 0 001 1h12a1 1 0 001-1v-7" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block font-display font-extrabold text-white tracking-tight text-sm sm:text-base">APEX SHIELD</span>
+            <span class="block text-[10px] sm:text-[11px] font-semibold tracking-widest text-orange-400 uppercase">Roofing &amp; Exteriors</span>
+          </div>
+        </a>
+
+        <!-- Desktop Jump Links -->
+        <div class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-200">
+          <a href="#services" class="hover:text-orange-400 transition-colors py-1">Services</a>
+          <a href="#roof-anatomy" class="hover:text-orange-400 transition-colors py-1">Roof Anatomy</a>
+          <a href="#cost-estimator" class="hover:text-orange-400 transition-colors py-1">Cost Estimator</a>
+          <a href="#before-after" class="hover:text-orange-400 transition-colors py-1">Before &amp; After</a>
+          <a href="#reviews" class="hover:text-orange-400 transition-colors py-1">Reviews</a>
+        </div>
+
+        <!-- CTA Actions -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a href="tel:+15125550194" class="hidden sm:inline-flex items-center justify-center rounded-xl border border-white/20 bg-white/5 hover:bg-white/10 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white transition-colors">
+            Call Now
+          </a>
+          <a href="#quote-section" class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-orange-600 hover:bg-orange-500 px-3.5 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-orange-600/25 transition-all">
+            <span>Free Inspection</span>
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+          <!-- Mobile Menu Button -->
+          <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu" class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500">
+            <svg id="menu-icon-open" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-nav-drawer" class="hidden lg:hidden mt-2 glass-nav-scrolled rounded-2xl p-4 text-slate-100 border border-white/15">
+        <div class="flex flex-col space-y-1 text-sm font-semibold">
+          <a href="#services" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-white/10">Roofing Services</a>
+          <a href="#roof-anatomy" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-white/10">5-Layer Roof Anatomy</a>
+          <a href="#cost-estimator" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-white/10">Instant Cost Estimator</a>
+          <a href="#before-after" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-white/10">Before &amp; After Gallery</a>
+          <a href="#reviews" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-white/10">Local Reviews &amp; Service Areas</a>
+          <div class="pt-2 mt-2 border-t border-white/10 flex items-center justify-between px-3">
+            <span class="text-xs text-slate-400">24/7 Emergency Line</span>
+            <a href="tel:+15125550194" class="text-orange-400 font-bold">(512) 555-0194</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ===================================================================== -->
+    <!-- 2. HERO SECTION WITH INTERACTIVE EMERGENCY VS. PLANNED GLASS CARD     -->
+    <!-- ===================================================================== -->
+    <section id="top" class="relative hero-architectural-bg shingle-grid-overlay pt-32 sm:pt-36 lg:pt-40 pb-16 sm:pb-24 overflow-hidden">
+      <!-- Architectural SVG Roofline Horizon Graphic (Zero broken image risk, high crispness) -->
+      <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+        <svg class="absolute bottom-0 left-0 w-full h-[340px] sm:h-[440px] opacity-25" viewBox="0 0 1440 440" fill="none" preserveAspectRatio="none">
+          <path d="M-40 360L340 120L720 340L1120 90L1480 320V440H-40V360Z" fill="url(#roofHeroGrad)" />
+          <path d="M-40 360L340 120L720 340L1120 90L1480 320" stroke="#F97316" stroke-width="2" stroke-opacity="0.45" />
+          <path d="M120 440L520 190L940 440" stroke="#94A3B8" stroke-width="1.5" stroke-opacity="0.25" />
+          <defs>
+            <linearGradient id="roofHeroGrad" x1="720" y1="90" x2="720" y2="440" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#334155" stop-opacity="0.65" />
+              <stop offset="1" stop-color="#0F172A" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+          <!-- Left Column: High-Authority US Contractor Value Proposition -->
+          <div class="lg:col-span-7 text-white space-y-6">
+            <!-- Google Rating & Master Elite Badges -->
+            <div class="hero-reveal flex flex-wrap items-center gap-2.5 sm:gap-3">
+              <div class="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-white">
+                <span class="flex items-center text-amber-400" aria-hidden="true">★★★★★</span>
+                <span>4.9/5 Google Rating</span>
+                <span class="text-slate-300 font-normal">(420+ Reviews)</span>
+              </div>
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-orange-500/20 border border-orange-400/35 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-orange-300">
+                GAF Master Elite® Contractor
+              </span>
+            </div>
+
+            <!-- Main Semantic H1 -->
+            <h1 class="hero-reveal font-display font-extrabold text-3xl sm:text-5xl lg:text-[54px] tracking-tight leading-[1.1] text-white">
+              Storm-Tested Roofs Built for <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-300">Central Texas</span> Weather.
+            </h1>
+
+            <p class="hero-reveal text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
+              From 45-minute emergency storm tarping to full Class-4 impact roof replacements backed by a 50-year non-prorated warranty. Honest drone inspections, line-item quotes, and zero high-pressure sales.
+            </p>
+
+            <!-- Certification & Guarantee Pills -->
+            <div class="hero-reveal grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+              <div class="flex items-center gap-2.5 rounded-xl bg-white/[0.04] border border-white/10 px-3.5 py-2.5">
+                <svg class="w-5 h-5 text-orange-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+                <div class="text-xs">
+                  <span class="block font-bold text-white">Owens Corning</span>
+                  <span class="text-slate-400">Preferred Contractor</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2.5 rounded-xl bg-white/[0.04] border border-white/10 px-3.5 py-2.5">
+                <svg class="w-5 h-5 text-orange-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                <div class="text-xs">
+                  <span class="block font-bold text-white">Insurance Claim Pros</span>
+                  <span class="text-slate-400">HAAG Certified Inspectors</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2.5 rounded-xl bg-white/[0.04] border border-white/10 px-3.5 py-2.5">
+                <svg class="w-5 h-5 text-orange-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <div class="text-xs">
+                  <span class="block font-bold text-white">$0 Down Financing</span>
+                  <span class="text-slate-400">Same-As-Cash Options</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Secondary Quick Jump Actions -->
+            <div class="hero-reveal flex flex-wrap items-center gap-4 pt-2">
+              <a href="#cost-estimator" class="inline-flex items-center gap-2 text-sm font-bold text-orange-400 hover:text-orange-300 transition-colors">
+                <span>Calculate Instant Roof Ballpark</span>
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </a>
+              <span class="text-slate-600" aria-hidden="true">•</span>
+              <a href="#before-after" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-300 hover:text-white transition-colors">
+                <span>See Austin Before &amp; After Projects</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Selective Glassmorphism Interactive Urgency & Quote Card -->
+          <div class="lg:col-span-5 hero-reveal">
+            <div class="glass-hero-card rounded-3xl p-5 sm:p-7 shadow-glass-dark text-white">
+              <!-- Mode Toggle Switcher: Planned Replacement vs Emergency Storm Leak -->
+              <div class="mb-5">
+                <span class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">How can we help today?</span>
+                <div role="tablist" aria-label="Select roofing urgency mode" class="grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl bg-slate-950/70 border border-white/10">
+                  <button
+                    type="button"
+                    role="tab"
+                    id="tab-planned"
+                    aria-selected="true"
+                    aria-controls="panel-planned"
+                    class="hero-mode-btn rounded-xl py-2.5 px-3 text-xs sm:text-sm font-bold transition-all bg-orange-600 text-white shadow-md">
+                    Planned Replacement
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    id="tab-emergency"
+                    aria-selected="false"
+                    aria-controls="panel-emergency"
+                    class="hero-mode-btn rounded-xl py-2.5 px-3 text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-white flex items-center justify-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-red-500 dispatch-dot" aria-hidden="true"></span>
+                    <span>Active Leak / Storm</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Panel A: Planned Replacement / Free Inspection -->
+              <div id="panel-planned" role="tabpanel" aria-labelledby="tab-planned" class="space-y-4">
+                <div>
+                  <h2 class="font-display font-bold text-xl sm:text-2xl text-white">Check Instant Roof Estimate</h2>
+                  <p class="text-xs sm:text-sm text-slate-300 mt-1">Enter your ZIP code to verify local crew availability and unlock your customized estimate.</p>
+                </div>
+
+                <form id="hero-zip-form" class="space-y-3.5" novalidate>
+                  <div>
+                    <label for="hero-zip-input" class="block text-xs font-semibold text-slate-200 mb-1.5">Property ZIP Code (Central TX)</label>
+                    <div class="relative">
+                      <input
+                        type="text"
+                        id="hero-zip-input"
+                        inputmode="numeric"
+                        maxlength="5"
+                        placeholder="e.g. 78746, 78664, 78613"
+                        class="w-full rounded-xl bg-slate-950/80 border border-white/20 px-4 py-3 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30" />
+                      <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-emerald-400">Free Drone Scan</span>
+                    </div>
+                    <p id="hero-zip-feedback" class="text-xs text-slate-300 mt-1.5 min-h-[18px]">Covers Austin, Round Rock, Westlake, Cedar Park &amp; Georgetown.</p>
+                  </div>
+
+                  <div>
+                    <label for="hero-project-type" class="block text-xs font-semibold text-slate-200 mb-1.5">Primary Project Need</label>
+                    <select id="hero-project-type" class="w-full rounded-xl bg-slate-950/80 border border-white/20 px-4 py-3 text-sm text-white focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30">
+                      <option value="Full Roof Replacement">Full Roof Replacement</option>
+                      <option value="Hail / Wind Storm Inspection">Hail / Wind Storm Inspection</option>
+                      <option value="Standing Seam Metal Upgrade">Standing Seam Metal Upgrade</option>
+                      <option value="Targeted Leak / Shingle Repair">Targeted Leak / Shingle Repair</option>
+                    </select>
+                  </div>
+
+                  <button type="submit" class="w-full rounded-xl bg-orange-600 hover:bg-orange-500 active:scale-[0.99] py-3.5 px-5 text-sm sm:text-base font-bold text-white shadow-lg shadow-orange-600/30 transition-all flex items-center justify-center gap-2">
+                    <span>Launch Custom Roof Estimator</span>
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                  </button>
+                </form>
+
+                <div class="pt-2 border-t border-white/10 flex items-center justify-between text-xs text-slate-300">
+                  <span>✓ No obligation</span>
+                  <span>✓ Same-day digital report</span>
+                </div>
+              </div>
+
+              <!-- Panel B: Emergency Leak / Storm Dispatch Today -->
+              <div id="panel-emergency" role="tabpanel" aria-labelledby="tab-emergency" class="hidden space-y-4">
+                <div class="rounded-2xl bg-red-500/15 border border-red-400/35 p-3.5 flex items-start gap-3">
+                  <svg class="w-5 h-5 text-red-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                  </svg>
+                  <div>
+                    <span class="block text-xs font-extrabold uppercase tracking-wider text-red-300">Priority Storm Response Active</span>
+                    <p class="text-xs text-slate-200 mt-0.5">Rapid-response tarp &amp; leak mitigation trucks stationed in North &amp; South Austin. Avg arrival: <strong>45 mins</strong>.</p>
+                  </div>
+                </div>
+
+                <a href="tel:+15125550194" class="w-full rounded-xl bg-red-600 hover:bg-red-500 py-3.5 px-5 text-sm sm:text-base font-extrabold text-white shadow-lg shadow-red-600/30 transition-all flex items-center justify-center gap-2.5">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+                  </svg>
+                  <span>Call 24/7 Dispatch: (512) 555-0194</span>
+                </a>
+
+                <div class="text-center text-xs text-slate-400">— Or request immediate 10-minute callback —</div>
+
+                <form id="hero-emergency-form" class="space-y-3" novalidate>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <input type="tel" id="emergency-phone" required placeholder="Best Callback Phone *" aria-label="Best Callback Phone" class="w-full rounded-xl bg-slate-950/80 border border-white/20 px-3.5 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-orange-500" />
+                    <input type="text" id="emergency-zip" required maxlength="5" placeholder="Street / ZIP Code *" aria-label="Street or ZIP Code" class="w-full rounded-xl bg-slate-950/80 border border-white/20 px-3.5 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-orange-500" />
+                  </div>
+                  <button type="submit" class="w-full rounded-xl bg-white text-slate-900 hover:bg-slate-100 py-3 px-4 text-xs sm:text-sm font-extrabold transition-colors">
+                    Dispatch Emergency Crew Now
+                  </button>
+                  <p id="emergency-form-status" class="text-xs text-emerald-300 font-medium hidden"></p>
+                </form>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. TRUST & CREDENTIALS STRIP (ANIMATED GSAP COUNTERS & BADGES)        -->
+    <!-- ===================================================================== -->
+    <section aria-label="Company Credentials and Performance Metrics" class="bg-white border-b border-slate-200 py-10 sm:py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Animated Metric Counters -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 pb-10 border-b border-slate-200">
+          <div class="stat-card text-center sm:text-left">
+            <div class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900">
+              <span class="stat-counter" data-target="18">18</span><span class="text-orange-600">+</span>
+            </div>
+            <p class="text-sm font-semibold text-slate-700 mt-1">Years Serving Central Texas</p>
+            <p class="text-xs text-slate-500 mt-0.5">Locally owned &amp; operated since 2008</p>
+          </div>
+
+          <div class="stat-card text-center sm:text-left">
+            <div class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900">
+              <span class="stat-counter" data-target="3400">3,400</span><span class="text-orange-600">+</span>
+            </div>
+            <p class="text-sm font-semibold text-slate-700 mt-1">Roofs Installed &amp; Restored</p>
+            <p class="text-xs text-slate-500 mt-0.5">Residential &amp; commercial systems</p>
+          </div>
+
+          <div class="stat-card text-center sm:text-left">
+            <div class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900">
+              <span class="stat-counter" data-target="45">45</span> <span class="text-orange-600 text-2xl sm:text-3xl">Min</span>
+            </div>
+            <p class="text-sm font-semibold text-slate-700 mt-1">Avg Emergency Dispatch</p>
+            <p class="text-xs text-slate-500 mt-0.5">24/7 active leak &amp; storm tarping</p>
+          </div>
+
+          <div class="stat-card text-center sm:text-left">
+            <div class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900">
+              <span class="stat-counter" data-target="50">50</span><span class="text-orange-600">-Yr</span>
+            </div>
+            <p class="text-sm font-semibold text-slate-700 mt-1">System Warranty Coverage</p>
+            <p class="text-xs text-slate-500 mt-0.5">Transferable workmanship guarantee</p>
+          </div>
+        </div>
+
+        <!-- Industry Accreditation Badges -->
+        <div class="pt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="flex items-center gap-3.5 rounded-2xl bg-slate-50 border border-slate-200/90 p-4">
+            <div class="w-11 h-11 rounded-xl bg-slate-900 text-orange-400 flex items-center justify-center font-display font-extrabold text-sm shrink-0">
+              GAF
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">GAF Master Elite®</h3>
+              <p class="text-xs text-slate-600">Top 2% of US roofing contractors</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3.5 rounded-2xl bg-slate-50 border border-slate-200/90 p-4">
+            <div class="w-11 h-11 rounded-xl bg-slate-900 text-orange-400 flex items-center justify-center font-display font-extrabold text-sm shrink-0">
+              BBB
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">BBB A+ Accredited</h3>
+              <p class="text-xs text-slate-600">Zero unresolved complaints</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3.5 rounded-2xl bg-slate-50 border border-slate-200/90 p-4">
+            <div class="w-11 h-11 rounded-xl bg-slate-900 text-orange-400 flex items-center justify-center font-display font-extrabold text-xs shrink-0">
+              HAAG
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">HAAG Certified</h3>
+              <p class="text-xs text-slate-600">Forensic hail &amp; wind assessment</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3.5 rounded-2xl bg-slate-50 border border-slate-200/90 p-4">
+            <div class="w-11 h-11 rounded-xl bg-slate-900 text-orange-400 flex items-center justify-center font-display font-extrabold text-xs shrink-0">
+              $2M
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">Fully Licensed &amp; Insured</h3>
+              <p class="text-xs text-slate-600">$2M General Liability + Workers Comp</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. CORE ROOFING SERVICES (FILTERABLE + PRE-FILL QUOTE TRIGGERS)       -->
+    <!-- ===================================================================== -->
+    <section id="services" class="py-16 sm:py-24 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
+          <div class="max-w-2xl">
+            <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-orange-600 mb-2">Comprehensive Exterior Protection</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
+              Roofing Services Engineered for Extreme Heat &amp; Hail
+            </h2>
+            <p class="text-slate-600 text-base sm:text-lg mt-3">
+              Whether you need an urgent leak stopped before tonight's storm or a full architectural upgrade, every project includes photo documentation and a clean magnetic nail sweep.
+            </p>
+          </div>
+
+          <!-- Interactive Category Filter Buttons -->
+          <div role="group" aria-label="Filter roofing services" class="flex flex-wrap gap-2">
+            <button type="button" aria-pressed="true" data-service-filter="all" class="service-filter-btn rounded-xl px-4 py-2 text-xs sm:text-sm font-bold bg-slate-900 text-white shadow-sm transition-colors">
+              All Services (5)
+            </button>
+            <button type="button" aria-pressed="false" data-service-filter="residential" class="service-filter-btn rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-slate-300 transition-colors">
+              Residential
+            </button>
+            <button type="button" aria-pressed="false" data-service-filter="storm" class="service-filter-btn rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-slate-300 transition-colors">
+              Storm &amp; Repairs
+            </button>
+            <button type="button" aria-pressed="false" data-service-filter="specialty" class="service-filter-btn rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-slate-300 transition-colors">
+              Metal &amp; Commercial
+            </button>
+          </div>
+        </div>
+
+        <!-- Services Card Grid -->
+        <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+          <!-- Card 1: Full Roof Replacement -->
+          <article data-category="residential" class="service-card reveal-up bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-7 shadow-card-elevated flex flex-col justify-between hover:border-orange-400/70 transition-all">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-12 h-12 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h12a1 1 0 001-1V10" />
+                  </svg>
+                </div>
+                <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700">1-Day Install</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-slate-900">Full Roof Replacement</h3>
+              <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                Complete tear-off to bare decking, rotten wood replacement, synthetic underlayment, and Class-4 impact architectural shingles rated up to 130 MPH winds.
+              </p>
+              <ul class="mt-4 space-y-2 text-xs sm:text-sm text-slate-700">
+                <li class="flex items-center gap-2"><span class="text-orange-600 font-bold">✓</span> 50-Year GAF Golden Pledge® Warranty</li>
+                <li class="flex items-center gap-2"><span class="text-orange-600 font-bold">✓</span> Upgraded ridge ventilation &amp; pipe boots</li>
+                <li class="flex items-center gap-2"><span class="text-orange-600 font-bold">✓</span> Up to 28% homeowner insurance discount</li>
+              </ul>
+            </div>
+            <div class="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-500">From $195/mo financed</span>
+              <button type="button" data-prefill-service="Full Roof Replacement" class="prefill-quote-btn inline-flex items-center gap-1.5 text-sm font-bold text-orange-600 hover:text-orange-700">
+                <span>Pre-fill Quote</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 2: Storm & Hail Restoration -->
+          <article data-category="storm residential" class="service-card reveal-up bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-7 shadow-card-elevated flex flex-col justify-between hover:border-orange-400/70 transition-all">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-12 h-12 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                </div>
+                <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700">Insurance Specialists</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-slate-900">Storm &amp; Hail Restoration</h3>
+              <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                HAAG-certified forensic hail &amp; wind inspections with high-resolution drone reports. We meet your insurance adjuster on-site so legitimate damage isn't overlooked.
+              </p>
+              <ul class="mt-4 space-y-2 text-xs sm:text-sm text-slate-700">
+                <li class="flex items-center gap-2"><span class="text-orange-600 font-bold">✓</span> Free 21-point hail &amp; granule loss audit</li>
+                <li class="flex items-center gap-2"><span class="text-orange-600 font-bold">✓</span> Xactimate line-item claim documentation</li>
+                <li class="flex items-center gap-2"><span class="text-orange-600 font-bold">✓</span> You pay only your policy deductible</li>
+              </ul>
+            </div>
+            <div class="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-500">Free Adjuster Meet</span>
+              <button type="button" data-prefill-service="Storm & Hail Restoration" class="prefill-quote-btn inline-flex items-center gap-1.5 text-sm font-bold text-orange-600 hover:text-orange-700">
+                <span>Pre-fill Quote</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 3: Precision Roof Repair -->
+          <article data-category="storm residential" class="service-card reveal-up bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-7 shadow-card-elevated flex flex-col justify-between hover:border-orange-400/70 transition-all">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-12 h-12 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" />
+                  </svg>
+                </div>
+                <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700">Same-Day Repair</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-slate-900">Precision Roof Repair</h3>
+              <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                Don't replace a roof that still has 10 years of life left. We permanently fix chimney flashing leaks, blown-off ridge caps, valley failures, and skylight seals.
+              </p>
+              <ul class="mt-4 space-y-2 text-xs sm:text-sm text-slate-700">
+                <li class="flex items-center gap-2"><span class="text-orange-600 font-bold">✓</span> Color-matched shingle inventory in stock</li>
+                <li class="flex items-center gap-2"><span class="text-orange-600 font-bold">✓</span> Counter-flashing &amp; cricket fabrication</li>
+                <li class="flex items-center gap-2"><span class="text-orange-600 font-bold">✓</span> 5-Year No-Leak Repair Guarantee</li>
+              </ul>
+            </div>
+            <div class="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-500">Transparent Flat-Rate</span>
+              <button type="button" data-prefill-service="Precision Roof Repair" class="prefill-quote-btn inline-flex items-center gap-1.5 text-sm font-bold text-orange-600 hover:text-orange-700">
+                <span>Pre-fill Quote</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 4: Standing Seam Metal Roofing -->
+          <article data-category="specialty residential" class="service-card reveal-up bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-7 shadow-card-elevated flex flex-col justify-between hover:border-orange-400/70 transition-all">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-12 h-12 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                  </svg>
+                </div>
+                <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700">60+ Yr Lifespan</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-slate-900">Standing Seam Metal</h3>
+              <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                24-gauge Galvalume® steel panels roll-formed on-site with concealed fasteners and Kynar 500® cool-roof coatings that cut Texas summer attic temperatures by up to 25°F.
+              </p>
+              <ul class="mt-4 space-y-2 text-xs sm:text-sm text-slate-700">
+                <li class="flex items-center gap-2"><span class="text-orange-600 font-bold">✓</span> UL 2218 Class-4 Hail &amp; 140 MPH wind rated</li>
+                <li class="flex items-center gap-2"><span class="text-orange-600 font-bold">✓</span> Zero exposed screws or rubber washers</li>
+                <li class="flex items-center gap-2"><span class="text-orange-600 font-bold">✓</span> 40-Year Kynar® fade &amp; chalk warranty</li>
+              </ul>
+            </div>
+            <div class="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-500">22 Architectural Colors</span>
+              <button type="button" data-prefill-service="Standing Seam Metal Upgrade" class="prefill-quote-btn inline-flex items-center gap-1.5 text-sm font-bold text-orange-600 hover:text-orange-700">
+                <span>Pre-fill Quote</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 5: Seamless Gutters & Commercial Flat Roofs -->
+          <article data-category="specialty residential" class="service-card reveal-up bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-7 shadow-card-elevated flex flex-col justify-between hover:border-orange-400/70 transition-all md:col-span-2 lg:col-span-2">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <div class="lg:col-span-7">
+                <div class="flex items-center gap-3 mb-4">
+                  <div class="w-12 h-12 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center shrink-0">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-orange-600">Commercial &amp; Drainage</span>
+                    <h3 class="font-display font-bold text-xl text-slate-900">6" Seamless Gutters &amp; Commercial TPO</h3>
+                  </div>
+                </div>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  Protect your foundation from Austin clay soil expansion with custom-extruded 6-inch seamless aluminum gutters and micro-mesh leaf guards—plus heat-welded TPO &amp; EPDM flat roof systems for commercial buildings.
+                </p>
+              </div>
+              <div class="lg:col-span-5 bg-slate-50 rounded-2xl p-4 border border-slate-200/80 space-y-2.5">
+                <div class="flex items-center gap-2 text-xs font-semibold text-slate-800">
+                  <span class="text-orange-600 font-bold">✓</span> Heavy-duty hidden hangers every 24"
+                </div>
+                <div class="flex items-center gap-2 text-xs font-semibold text-slate-800">
+                  <span class="text-orange-600 font-bold">✓</span> Energy-Star reflective TPO membranes
+                </div>
+                <div class="pt-2">
+                  <button type="button" data-prefill-service="Seamless Gutters / Commercial Roofing" class="prefill-quote-btn w-full rounded-xl bg-slate-900 hover:bg-slate-800 text-white py-2.5 px-4 text-xs sm:text-sm font-bold transition-colors">
+                    Request Gutter / Commercial Quote →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. INTERACTIVE 5-LAYER ROOF ANATOMY INSPECTOR (WITH GSAP SCROLLTRIGGER) -->
+    <!-- ===================================================================== -->
+    <section id="roof-anatomy" class="py-16 sm:py-24 bg-slate-900 text-white overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12">
+          <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-orange-400 mb-2">Inside An Apex Shield System</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight">
+            5-Layer Weatherproof Roof Anatomy
+          </h2>
+          <p class="text-slate-300 text-base sm:text-lg mt-3">
+            A shingle is only as strong as the system beneath it. Click or scroll through each layer to inspect how we engineer leak-free protection against 130 MPH gusts and 2-inch hail.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <!-- Interactive Cutaway Architectural SVG Diagram -->
+          <div class="lg:col-span-6">
+            <div class="rounded-3xl bg-slate-950/90 border border-white/15 p-5 sm:p-8 shadow-2xl">
+              <div class="flex items-center justify-between text-xs text-slate-400 mb-4">
+                <span class="font-semibold text-orange-400">INTERACTIVE CROSS-SECTION</span>
+                <span>Click any layer to inspect</span>
+              </div>
+
+              <!-- 5-Layer Isometric Cutaway Roof SVG -->
+              <svg viewBox="0 0 560 390" class="w-full h-auto" role="group" aria-label="Interactive 5-Layer Architectural Roof Cross-Section Diagram">
+                <defs>
+                  <linearGradient id="deckGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#B45309" />
+                    <stop offset="100%" stop-color="#78350F" />
+                  </linearGradient>
+                  <linearGradient id="iceGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#0284C7" />
+                    <stop offset="100%" stop-color="#0369A1" />
+                  </linearGradient>
+                  <linearGradient id="synthGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#475569" />
+                    <stop offset="100%" stop-color="#334155" />
+                  </linearGradient>
+                  <linearGradient id="shingleGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#1E293B" />
+                    <stop offset="100%" stop-color="#0F172A" />
+                  </linearGradient>
+                  <linearGradient id="ridgeGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#EA580C" />
+                    <stop offset="100%" stop-color="#F97316" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Subtle Grid Backdrop -->
+                <rect x="10" y="10" width="540" height="370" rx="20" fill="#0B1120" stroke="#1E293B" />
+
+                <!-- Layer 1: Heavy-Duty OSB / Plywood Decking -->
+                <g class="roof-layer-group" data-layer="1" tabindex="0" role="button" aria-label="Layer 1: Heavy-Duty OSB and Plywood Decking">
+                  <polygon points="60,295 280,195 500,295 280,360" fill="url(#deckGrad)" stroke="#F59E0B" stroke-width="1.5" />
+                  <text x="280" y="325" text-anchor="middle" fill="#FEF3C7" font-size="12" font-weight="700" font-family="Inter, sans-serif">1. 5/8" CDX / OSB STRUCTURAL DECKING</text>
+                </g>
+
+                <!-- Layer 2: Self-Sealing Ice & Water Shield -->
+                <g class="roof-layer-group" data-layer="2" tabindex="0" role="button" aria-label="Layer 2: Ice and Water Shield Barrier">
+                  <polygon points="75,252 280,158 485,252 280,312" fill="url(#iceGrad)" stroke="#38BDF8" stroke-width="1.5" />
+                  <text x="280" y="275" text-anchor="middle" fill="#E0F2FE" font-size="12" font-weight="700" font-family="Inter, sans-serif">2. SELF-SEALING ICE &amp; WATER SHIELD</text>
+                </g>
+
+                <!-- Layer 3: Synthetic Breathable Underlayment -->
+                <g class="roof-layer-group" data-layer="3" tabindex="0" role="button" aria-label="Layer 3: Synthetic Breathable Underlayment">
+                  <polygon points="90,208 280,120 470,208 280,264" fill="url(#synthGrad)" stroke="#94A3B8" stroke-width="1.5" />
+                  <text x="280" y="226" text-anchor="middle" fill="#F1F5F9" font-size="12" font-weight="700" font-family="Inter, sans-serif">3. HIGH-TENSILE SYNTHETIC UNDERLAYMENT</text>
+                </g>
+
+                <!-- Layer 4: Class-4 Impact Architectural Shingles -->
+                <g class="roof-layer-group is-active" data-layer="4" tabindex="0" role="button" aria-label="Layer 4: Class-4 Impact Architectural Shingles">
+                  <polygon points="105,164 280,82 455,164 280,216" fill="url(#shingleGrad)" stroke="#F97316" stroke-width="2" />
+                  <!-- Architectural Shingle Texture Lines -->
+                  <line x1="175" y1="132" x2="280" y2="178" stroke="#64748B" stroke-width="1.2" stroke-dasharray="6 4" />
+                  <line x1="385" y1="132" x2="280" y2="178" stroke="#64748B" stroke-width="1.2" stroke-dasharray="6 4" />
+                  <text x="280" y="176" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800" font-family="Inter, sans-serif">4. CLASS-4 IMPACT ARCHITECTURAL SHINGLES</text>
+                </g>
+
+                <!-- Layer 5: Continuous Cobra Ridge Vent & Flashing -->
+                <g class="roof-layer-group" data-layer="5" tabindex="0" role="button" aria-label="Layer 5: Continuous Ridge Vent and Step Flashing">
+                  <polygon points="220,76 280,44 340,76 280,96" fill="url(#ridgeGrad)" stroke="#FED7AA" stroke-width="1.8" />
+                  <text x="280" y="32" text-anchor="middle" fill="#FDBA74" font-size="12" font-weight="800" font-family="Inter, sans-serif">5. CONTINUOUS RIDGE VENT &amp; STEEL FLASHING</text>
+                </g>
+              </svg>
+
+              <!-- Active Layer Live Readout Box -->
+              <div id="anatomy-detail-box" class="mt-4 rounded-2xl bg-white/[0.06] border border-orange-500/40 p-4">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="anatomy-badge" class="text-xs font-extrabold uppercase tracking-wider text-orange-400">Layer 04 • Primary Armor</span>
+                  <span id="anatomy-rating" class="rounded-full bg-orange-500/20 px-2.5 py-0.5 text-xs font-bold text-orange-300">UL 2218 Class-4 Rated</span>
+                </div>
+                <h3 id="anatomy-title" class="font-display font-bold text-lg text-white mt-1">Class-4 SBS Polymer-Modified Shingles</h3>
+                <p id="anatomy-desc" class="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">
+                  Rubberized asphalt absorbs 2-inch hail impacts without granule fracturing and uses Dura Grip™ adhesive seals certified for 130 MPH hurricane-force winds.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive 5-Step Selector Cards -->
+          <div class="lg:col-span-6 space-y-3" id="anatomy-steps-list">
+            <button type="button" data-layer-btn="1" class="anatomy-step-btn w-full text-left rounded-2xl p-4 sm:p-5 border border-white/10 bg-white/[0.03] hover:bg-white/[0.07] transition-all">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Layer 01 • Foundation</span>
+                <span class="text-xs font-semibold text-slate-400">Code-Compliant Re-Nailing</span>
+              </div>
+              <h3 class="font-display font-bold text-base sm:text-lg text-white mt-1">Heavy-Duty OSB / Plywood Decking</h3>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">We inspect 100% of exposed wood decking, replace delaminated sheets, and ring-shank re-nail to modern Texas windstorm uplift codes.</p>
+            </button>
+
+            <button type="button" data-layer-btn="2" class="anatomy-step-btn w-full text-left rounded-2xl p-4 sm:p-5 border border-white/10 bg-white/[0.03] hover:bg-white/[0.07] transition-all">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Layer 02 • Valley &amp; Eave Seal</span>
+                <span class="text-xs font-semibold text-slate-400">Self-Healing Membrane</span>
+              </div>
+              <h3 class="font-display font-bold text-base sm:text-lg text-white mt-1">StormGuard® Ice &amp; Water Shield</h3>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">Installed in all valleys, eaves, chimneys, and skylights—sealing tightly around every roofing nail shank to block wind-driven rain.</p>
+            </button>
+
+            <button type="button" data-layer-btn="3" class="anatomy-step-btn w-full text-left rounded-2xl p-4 sm:p-5 border border-white/10 bg-white/[0.03] hover:bg-white/[0.07] transition-all">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Layer 03 • Secondary Barrier</span>
+                <span class="text-xs font-semibold text-slate-400">12x Stronger Than Felt</span>
+              </div>
+              <h3 class="font-display font-bold text-base sm:text-lg text-white mt-1">Synthetic Breathable Underlayment</h3>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">Woven polymer moisture barrier that won't wrinkle, rot, or tear like old #15 asphalt felt while allowing trapped attic vapor to escape.</p>
+            </button>
+
+            <button type="button" data-layer-btn="4" class="anatomy-step-btn is-selected w-full text-left rounded-2xl p-4 sm:p-5 border border-orange-500 bg-orange-500/15 transition-all">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-orange-400">Layer 04 • Primary Armor</span>
+                <span class="text-xs font-semibold text-orange-300">130 MPH Wind Rated</span>
+              </div>
+              <h3 class="font-display font-bold text-base sm:text-lg text-white mt-1">Class-4 Impact Architectural Shingles</h3>
+              <p class="text-xs sm:text-sm text-slate-200 mt-1">6-nail storm-zone fastening pattern with algae-resistant copper granules and high-definition shadow lines.</p>
+            </button>
+
+            <button type="button" data-layer-btn="5" class="anatomy-step-btn w-full text-left rounded-2xl p-4 sm:p-5 border border-white/10 bg-white/[0.03] hover:bg-white/[0.07] transition-all">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Layer 05 • Airflow &amp; Perimeter</span>
+                <span class="text-xs font-semibold text-slate-400">Balanced Attic Cooling</span>
+              </div>
+              <h3 class="font-display font-bold text-base sm:text-lg text-white mt-1">Continuous Ridge Vent &amp; 26-Gauge Flashing</h3>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">Exhausts trapped 140°F summer attic heat to extend shingle life and lower summer A/C bills.</p>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. INTERACTIVE ROOF COST & SCOPE ESTIMATOR                            -->
+    <!-- ===================================================================== -->
+    <section id="cost-estimator" class="py-16 sm:py-24 bg-white border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-10 sm:mb-12">
+          <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-orange-600 mb-2">Transparent Local Pricing</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
+            Interactive Roof Replacement Cost Estimator
+          </h2>
+          <p class="text-slate-600 text-base sm:text-lg mt-3">
+            Adjust your home's roof area, shingle or metal tier, and roof pitch below to get an instant Central Texas ballpark range—no email required to view numbers.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <!-- Left Controls Panel (High-Contrast Clean Surface) -->
+          <div class="lg:col-span-7 bg-slate-50 rounded-3xl border border-slate-200 p-6 sm:p-8 space-y-7">
+            <!-- Step 1: Roof Size Slider + Presets -->
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <label for="roof-sqft-slider" class="font-display font-bold text-base sm:text-lg text-slate-900">
+                  1. Estimated Roof Area
+                </label>
+                <div class="inline-flex items-baseline gap-1.5 rounded-xl bg-white border border-slate-200 px-3.5 py-1.5 shadow-sm">
+                  <span id="sqft-display" class="font-display font-extrabold text-xl text-orange-600">2,400</span>
+                  <span class="text-xs font-semibold text-slate-500">sq ft (<span id="squares-display">24</span> squares)</span>
+                </div>
+              </div>
+
+              <input
+                type="range"
+                id="roof-sqft-slider"
+                min="1200"
+                max="5000"
+                step="100"
+                value="2400"
+                class="roof-slider" />
+
+              <div class="flex justify-between text-xs text-slate-500 mt-1.5">
+                <span>1,200 sq ft</span>
+                <span>3,000 sq ft</span>
+                <span>5,000 sq ft</span>
+              </div>
+
+              <!-- Quick Size Preset Pills -->
+              <div class="grid grid-cols-3 gap-2.5 mt-4">
+                <button type="button" data-preset-sqft="1700" class="sqft-preset-btn rounded-xl border border-slate-200 bg-white hover:border-orange-500 py-2 px-3 text-xs font-semibold text-slate-700 transition-colors">
+                  Small Home (~1,700 sq ft)
+                </button>
+                <button type="button" data-preset-sqft="2400" class="sqft-preset-btn rounded-xl border-2 border-orange-600 bg-orange-50 py-2 px-3 text-xs font-bold text-orange-800 transition-colors">
+                  Average Home (~2,400 sq ft)
+                </button>
+                <button type="button" data-preset-sqft="3500" class="sqft-preset-btn rounded-xl border border-slate-200 bg-white hover:border-orange-500 py-2 px-3 text-xs font-semibold text-slate-700 transition-colors">
+                  Large / 2-Story (~3,500 sq ft)
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2: Roofing Material Tier -->
+            <div>
+              <span class="block font-display font-bold text-base sm:text-lg text-slate-900 mb-3">
+                2. Select Roofing Material Tier
+              </span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="material-options">
+                <button type="button" data-material="3-Tab Economy Shingle" data-rate="4.6" data-warranty="25-Year Limited Warranty" class="material-btn text-left rounded-2xl border border-slate-200 bg-white p-4 hover:border-orange-400 transition-all">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-sm text-slate-900">3-Tab Standard Shingle</span>
+                    <span class="text-xs font-bold text-slate-600">~$4.60 / sq ft</span>
+                  </div>
+                  <p class="text-xs text-slate-600 mt-1">Budget-friendly flat profile • 60 MPH wind rating</p>
+                </button>
+
+                <button type="button" data-material="Architectural Dimensional Shingle" data-rate="5.7" data-warranty="30-Year System Warranty" class="material-btn text-left rounded-2xl border border-slate-200 bg-white p-4 hover:border-orange-400 transition-all">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-sm text-slate-900">Architectural Shingle</span>
+                    <span class="text-xs font-bold text-slate-700">~$5.70 / sq ft</span>
+                  </div>
+                  <p class="text-xs text-slate-600 mt-1">GAF Timberline HDZ® • 130 MPH wind warranty</p>
+                </button>
+
+                <button type="button" data-material="Class-4 Impact Resistant Shingle" data-rate="6.6" data-warranty="50-Year Golden Pledge® Warranty" class="material-btn is-selected text-left rounded-2xl border-2 border-orange-600 bg-orange-50/70 p-4 transition-all">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-sm text-slate-900">Class-4 Hail Impact</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="text-xs font-bold text-orange-700">~$6.60 / sq ft</span><span class="rounded-full bg-orange-600 text-white px-2 py-0.5 text-[10px] font-extrabold uppercase">Most Popular</span></span>
+                  </div>
+                  <p class="text-xs text-slate-700 mt-1">SBS rubberized hail armor • Insurance discount eligible</p>
+                </button>
+
+                <button type="button" data-material="24-Gauge Standing Seam Metal" data-rate="11.4" data-warranty="40-Year Kynar® + Lifetime Structural" class="material-btn text-left rounded-2xl border border-slate-200 bg-white p-4 hover:border-orange-400 transition-all">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-sm text-slate-900">Standing Seam Metal</span>
+                    <span class="text-xs font-bold text-slate-800">~$11.40 / sq ft</span>
+                  </div>
+                  <p class="text-xs text-slate-600 mt-1">24-gauge concealed fastener steel • 60+ yr life</p>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 3: Roof Pitch & Tear-Off Toggle -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2 border-t border-slate-200">
+              <div>
+                <label for="roof-pitch-select" class="block font-display font-bold text-sm text-slate-900 mb-2">
+                  3. Roof Pitch &amp; Complexity
+                </label>
+                <select id="roof-pitch-select" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:border-orange-600">
+                  <option value="1.0" data-label="Standard Walkable Pitch (4/12 - 6/12)">Standard Walkable (4/12 – 6/12)</option>
+                  <option value="1.12" data-label="Steep Slope Pitch (7/12 - 9/12)">Steep Slope (7/12 – 9/12)</option>
+                  <option value="1.22" data-label="Multi-Level / Complex Valleys (10/12+)">Multi-Level / Complex Valleys (10/12+)</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col justify-center">
+                <span class="block font-display font-bold text-sm text-slate-900 mb-2">
+                  4. Existing Roof Tear-Off
+                </span>
+                <label class="inline-flex items-center gap-3 cursor-pointer select-none rounded-xl border border-slate-200 bg-white px-3.5 py-2.5">
+                  <input type="checkbox" id="tearoff-toggle" checked class="w-4 h-4 accent-orange-600 rounded" />
+                  <span class="text-xs sm:text-sm font-semibold text-slate-800">Include full tear-off &amp; haul-away</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Sticky Live Summary Card (Dark Slate + Glass Accent) -->
+          <div class="lg:col-span-5 lg:sticky lg:top-28">
+            <div class="rounded-3xl bg-slate-900 text-white p-6 sm:p-8 shadow-2xl border border-slate-800 relative overflow-hidden">
+              <div class="absolute -right-12 -top-12 w-40 h-40 rounded-full bg-orange-600/20 blur-2xl pointer-events-none" aria-hidden="true"></div>
+
+              <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                <div>
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-orange-400">Live Ballpark Estimate</span>
+                  <h3 class="font-display font-bold text-lg text-white mt-0.5">Turnkey Installed Price</h3>
+                </div>
+                <span class="rounded-xl bg-white/10 px-3 py-1 text-xs font-semibold text-slate-200">Central TX Rates</span>
+              </div>
+
+              <!-- Price Range Output -->
+              <div class="py-6 border-b border-white/10">
+                <div class="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight" id="estimate-range-display">
+                  $14,800 – $17,100
+                </div>
+                <div class="mt-2 flex items-center gap-2 text-sm text-orange-300 font-semibold">
+                  <span>Or as low as</span>
+                  <span id="estimate-monthly-display" class="rounded-lg bg-orange-500/20 border border-orange-400/30 px-2.5 py-0.5 font-extrabold text-white">$219/mo</span>
+                  <span class="text-xs text-slate-400 font-normal">(0% APR promo available)</span>
+                </div>
+              </div>
+
+              <!-- Selected Spec Summary Breakdown -->
+              <dl class="py-5 space-y-2.5 text-xs sm:text-sm">
+                <div class="flex justify-between gap-4">
+                  <dt class="text-slate-400">Selected System:</dt>
+                  <dd id="summary-material" class="font-bold text-white text-right">Class-4 Impact Resistant Shingle</dd>
+                </div>
+                <div class="flex justify-between gap-4">
+                  <dt class="text-slate-400">Roof Footprint:</dt>
+                  <dd id="summary-sqft" class="font-semibold text-slate-200 text-right">2,400 sq ft (24 Squares)</dd>
+                </div>
+                <div class="flex justify-between gap-4">
+                  <dt class="text-slate-400">Slope &amp; Prep:</dt>
+                  <dd id="summary-pitch" class="font-semibold text-slate-200 text-right">Standard Walkable + Full Tear-Off</dd>
+                </div>
+                <div class="flex justify-between gap-4">
+                  <dt class="text-slate-400">Included Protection:</dt>
+                  <dd id="summary-warranty" class="font-bold text-emerald-400 text-right">50-Year Golden Pledge® Warranty</dd>
+                </div>
+              </dl>
+
+              <div class="pt-2 space-y-3">
+                <button type="button" id="lock-estimate-btn" class="w-full rounded-xl bg-orange-600 hover:bg-orange-500 py-3.5 px-5 text-sm sm:text-base font-extrabold text-white shadow-lg shadow-orange-600/30 transition-all flex items-center justify-center gap-2">
+                  <span>Lock In This Estimate &amp; Book Drone Scan</span>
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </button>
+                <p class="text-[11px] text-slate-400 text-center">
+                  *Insurance storm claims typically require only your policy deductible regardless of replacement total.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. INTERACTIVE BEFORE & AFTER PROJECT SHOWCASE (DRAGGABLE SLIDER)     -->
+    <!-- ===================================================================== -->
+    <section id="before-after" class="py-16 sm:py-24 bg-slate-50 border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl">
+            <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-orange-600 mb-2">Verified Local Transformations</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
+              Drag to Compare Storm Damage vs. Finished Roofs
+            </h2>
+            <p class="text-slate-600 text-base sm:text-lg mt-3">
+              Slide the handle left or right to inspect real Central Texas restorations—from hail-bruised shingles to storm-rated architectural systems.
+            </p>
+          </div>
+
+          <!-- Project Switcher Tabs -->
+          <div role="tablist" aria-label="Select Before and After roofing project" class="flex flex-wrap gap-2">
+            <button type="button" role="tab" aria-selected="true" data-project-idx="0" class="ba-project-tab rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold bg-slate-900 text-white shadow-sm transition-colors">
+              Westlake Hail Restoration
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-project-idx="1" class="ba-project-tab rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-slate-300 transition-colors">
+              Round Rock Metal Upgrade
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-project-idx="2" class="ba-project-tab rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-slate-300 transition-colors">
+              Cedar Park Wind Tear-Off
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Interactive Split-Screen Comparison Canvas -->
+          <div class="lg:col-span-8">
+            <div
+              id="ba-slider-box"
+              class="ba-container relative w-full h-[320px] sm:h-[430px] rounded-3xl overflow-hidden shadow-2xl border border-slate-300 bg-slate-900"
+              role="slider"
+              tabindex="0"
+              aria-label="Before and after roof comparison slider. Use left and right arrow keys or drag to compare."
+              aria-valuemin="5"
+              aria-valuemax="95"
+              aria-valuenow="50">
+
+              <!-- AFTER LAYER (Full Base Layer: Pristine Completed Architectural Roof) -->
+              <div id="ba-after-visual" class="absolute inset-0 w-full h-full">
+                <img id="ba-after-img" loading="lazy" decoding="async" src="https://plain-apac-prod-public.komododecks.com/202612/01/kDvf5LbqJCvWaL2AuIQu/image.webp" alt="After — Westlake Hail Restoration completed roof" class="w-full h-full object-cover select-none pointer-events-none" draggable="false" />
+              </div>
+
+              <!-- BEFORE LAYER (Clipped Foreground: Storm-Damaged / Aged Roof) -->
+              <div id="ba-before-clip" class="absolute inset-0 w-full h-full overflow-hidden" style="clip-path: inset(0 50% 0 0);">
+                <img id="ba-before-img" loading="lazy" decoding="async" src="https://plain-apac-prod-public.komododecks.com/202612/01/RlGFDHOSIhmC9H7ck0gd/image.webp" alt="Before — Westlake Hail Restoration storm damage" class="w-full h-full object-cover select-none pointer-events-none" draggable="false" />
+              </div>
+
+              <!-- Floating Glass Pills for Before / After Labels -->
+              <span class="glass-tag absolute top-4 left-4 rounded-xl px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wider text-amber-300 pointer-events-none">
+                Before • Storm Damage
+              </span>
+              <span class="glass-tag absolute top-4 right-4 rounded-xl px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-wider text-emerald-300 pointer-events-none">
+                After • Apex Shield Install
+              </span>
+
+              <!-- Draggable Divider Line & Handle -->
+              <div id="ba-divider" class="absolute top-0 bottom-0 w-1 bg-orange-500 shadow-[0_0_16px_rgba(234,88,12,0.85)] pointer-events-none" style="left: 50%;">
+                <div class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-orange-600 border-2 border-white text-white shadow-xl flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-3 3 3 3m8-6l3 3-3 3" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project Case Study Details Card -->
+          <div class="lg:col-span-4 bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 shadow-card-elevated space-y-5">
+            <div>
+              <span id="ba-neighborhood" class="inline-block rounded-full bg-orange-50 border border-orange-200 px-3 py-1 text-xs font-bold text-orange-700">
+                Westlake Hills, Austin TX
+              </span>
+              <h3 id="ba-title" class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 mt-3">
+                Westlake Hail Restoration — GAF Timberline HDZ
+              </h3>
+              <p id="ba-summary" class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                Severe spring hail caused widespread granule loss and soft-metal denting. We documented 42 hail hits per square, secured full insurance approval, and installed a Charcoal Class-4 system in a single day.
+              </p>
+            </div>
+
+            <dl class="grid grid-cols-2 gap-3 pt-3 border-t border-slate-100 text-xs">
+              <div class="rounded-xl bg-slate-50 p-3">
+                <dt class="text-slate-500">Installed Material</dt>
+                <dd id="ba-material" class="font-bold text-slate-900 mt-0.5">GAF Timberline AS II</dd>
+              </div>
+              <div class="rounded-xl bg-slate-50 p-3">
+                <dt class="text-slate-500">Turnaround Time</dt>
+                <dd id="ba-turnaround" class="font-bold text-slate-900 mt-0.5">1 Day (8.5 Hours)</dd>
+              </div>
+              <div class="rounded-xl bg-slate-50 p-3">
+                <dt class="text-slate-500">Roof Footprint</dt>
+                <dd id="ba-size" class="font-bold text-slate-900 mt-0.5">3,100 sq ft</dd>
+              </div>
+              <div class="rounded-xl bg-slate-50 p-3">
+                <dt class="text-slate-500">Warranty Issued</dt>
+                <dd id="ba-warranty" class="font-bold text-emerald-700 mt-0.5">50-Yr Golden Pledge</dd>
+              </div>
+            </dl>
+
+            <a href="#quote-section" class="w-full rounded-xl bg-slate-900 hover:bg-slate-800 text-white py-3 px-4 text-sm font-bold transition-colors flex items-center justify-center gap-2">
+              <span>Request Similar Roof Quote</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 8. 3-STEP PROCESS, LOCALIZED REVIEWS & CENTRAL TEXAS SERVICE AREAS    -->
+    <!-- ===================================================================== -->
+    <section id="reviews" class="py-16 sm:py-24 bg-white border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+
+        <!-- Part A: Simple 3-Step Installation & Warranty Process -->
+        <div>
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-orange-600 mb-2">Stress-Free Experience</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
+              From Drone Inspection to Clean Yard in 3 Steps
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+            <div class="reveal-up rounded-3xl bg-slate-50 border border-slate-200 p-6 sm:p-8 relative">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-slate-900 text-orange-400 font-display font-extrabold text-base mb-5">01</span>
+              <h3 class="font-display font-bold text-xl text-slate-900">21-Point Drone &amp; Attic Audit</h3>
+              <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                We capture 4K aerial photos of shingles, flashing, valleys, and attic ventilation—sharing an honest digital report so you see exactly what we see.
+              </p>
+            </div>
+
+            <div class="reveal-up rounded-3xl bg-slate-50 border border-slate-200 p-6 sm:p-8 relative">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-slate-900 text-orange-400 font-display font-extrabold text-base mb-5">02</span>
+              <h3 class="font-display font-bold text-xl text-slate-900">Line-Item Quote or Claim Support</h3>
+              <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                Receive a fixed, transparent estimate with zero hidden fees—or let our HAAG-certified specialists handle your insurance adjuster meeting end-to-end.
+              </p>
+            </div>
+
+            <div class="reveal-up rounded-3xl bg-slate-50 border border-slate-200 p-6 sm:p-8 relative">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-slate-900 text-orange-400 font-display font-extrabold text-base mb-5">03</span>
+              <h3 class="font-display font-bold text-xl text-slate-900">1-Day Install &amp; Magnetic Sweep</h3>
+              <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                Our dedicated crew protects landscaping with catch-all tarps, completes most roofs in 1 day, runs a 3-pass magnetic nail sweep, and registers your 50-year warranty.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Part B: Verified Local Homeowner Reviews -->
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-orange-600 mb-2">4.9★ Rated Across 420+ Google Reviews</span>
+              <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
+                Trusted by Your Neighbors in Central Texas
+              </h2>
+            </div>
+            <div class="inline-flex items-center gap-2 rounded-2xl bg-slate-900 text-white px-4 py-2.5 text-xs sm:text-sm font-bold">
+              <span class="text-amber-400">★★★★★</span>
+              <span>Google Guaranteed Local Business</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <article class="reveal-up rounded-3xl border border-slate-200 bg-white p-6 sm:p-7 shadow-card-elevated flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-amber-500 text-sm tracking-wide" aria-label="5 out of 5 stars">★★★★★</span>
+                  <span class="text-xs font-semibold text-slate-500">Circle C Ranch • Austin, TX</span>
+                </div>
+                <p class="text-sm text-slate-700 leading-relaxed">
+                  "After the May hailstorm, two companies told us we needed an out-of-pocket replacement. Apex Shield documented the storm damage, met our State Farm adjuster on the roof, and got the full Class-4 upgrade approved. Yard was spotless by 5 PM."
+                </p>
+              </div>
+              <div class="pt-5 mt-5 border-t border-slate-100 flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-slate-900 text-white font-bold text-xs flex items-center justify-center">MR</div>
+                <div>
+                  <span class="block text-sm font-bold text-slate-900">Marcus &amp; Elena R.</span>
+                  <span class="block text-xs text-slate-500">Verified Full Roof Replacement</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="reveal-up rounded-3xl border border-slate-200 bg-white p-6 sm:p-7 shadow-card-elevated flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-amber-500 text-sm tracking-wide" aria-label="5 out of 5 stars">★★★★★</span>
+                  <span class="text-xs font-semibold text-slate-500">Teravista • Round Rock, TX</span>
+                </div>
+                <p class="text-sm text-slate-700 leading-relaxed">
+                  "We had an active leak around our chimney flashing during a Sunday downpour. Their emergency truck arrived in 38 minutes, tarped it dry, and came back Tuesday with color-matched shingles. Honest pricing and zero upsell."
+                </p>
+              </div>
+              <div class="pt-5 mt-5 border-t border-slate-100 flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-slate-900 text-white font-bold text-xs flex items-center justify-center">DT</div>
+                <div>
+                  <span class="block text-sm font-bold text-slate-900">David T.</span>
+                  <span class="block text-xs text-slate-500">Verified Emergency Leak &amp; Flashing Repair</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="reveal-up rounded-3xl border border-slate-200 bg-white p-6 sm:p-7 shadow-card-elevated flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-amber-500 text-sm tracking-wide" aria-label="5 out of 5 stars">★★★★★</span>
+                  <span class="text-xs font-semibold text-slate-500">Twin Creeks • Cedar Park, TX</span>
+                </div>
+                <p class="text-sm text-slate-700 leading-relaxed">
+                  "Switched from builder-grade shingles to Charcoal Standing Seam Metal with Apex Shield. Our upstairs bedrooms dropped at least 8 degrees in July, and our homeowner's insurance policy dropped by $640/year."
+                </p>
+              </div>
+              <div class="pt-5 mt-5 border-t border-slate-100 flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-slate-900 text-white font-bold text-xs flex items-center justify-center">SK</div>
+                <div>
+                  <span class="block text-sm font-bold text-slate-900">Sarah &amp; Brian K.</span>
+                  <span class="block text-xs text-slate-500">Verified Standing Seam Metal Install</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Part C: Interactive Central Texas Service Area Selector -->
+        <div class="rounded-3xl bg-slate-50 border border-slate-200 p-6 sm:p-8">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div>
+              <h3 class="font-display font-bold text-xl text-slate-900">Central Texas Service Areas</h3>
+              <p id="service-area-status" class="text-sm text-slate-600 mt-1">
+                Select your city to check local inspection slot availability: <strong class="text-emerald-700">Same-Day &amp; Next-Day Slots Open</strong>
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2" id="service-areas-list">
+              <button type="button" data-city="Austin (All Metro)" class="area-pill-btn rounded-xl bg-slate-900 text-white px-3.5 py-2 text-xs font-bold transition-colors">Austin</button>
+              <button type="button" data-city="Westlake Hills" class="area-pill-btn rounded-xl bg-white border border-slate-200 hover:border-orange-500 text-slate-700 px-3.5 py-2 text-xs font-semibold transition-colors">Westlake Hills</button>
+              <button type="button" data-city="Round Rock" class="area-pill-btn rounded-xl bg-white border border-slate-200 hover:border-orange-500 text-slate-700 px-3.5 py-2 text-xs font-semibold transition-colors">Round Rock</button>
+              <button type="button" data-city="Cedar Park" class="area-pill-btn rounded-xl bg-white border border-slate-200 hover:border-orange-500 text-slate-700 px-3.5 py-2 text-xs font-semibold transition-colors">Cedar Park</button>
+              <button type="button" data-city="Georgetown" class="area-pill-btn rounded-xl bg-white border border-slate-200 hover:border-orange-500 text-slate-700 px-3.5 py-2 text-xs font-semibold transition-colors">Georgetown</button>
+              <button type="button" data-city="Lakeway & Bee Cave" class="area-pill-btn rounded-xl bg-white border border-slate-200 hover:border-orange-500 text-slate-700 px-3.5 py-2 text-xs font-semibold transition-colors">Lakeway &amp; Bee Cave</button>
+              <button type="button" data-city="Leander & Liberty Hill" class="area-pill-btn rounded-xl bg-white border border-slate-200 hover:border-orange-500 text-slate-700 px-3.5 py-2 text-xs font-semibold transition-colors">Leander</button>
+              <button type="button" data-city="Buda & Kyle" class="area-pill-btn rounded-xl bg-white border border-slate-200 hover:border-orange-500 text-slate-700 px-3.5 py-2 text-xs font-semibold transition-colors">Buda &amp; Kyle</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 9. FINAL CONVERSION FORM & LOCAL CONTRACTOR FOOTER                    -->
+    <!-- ===================================================================== -->
+    <section id="quote-section" class="py-16 sm:py-24 bg-slate-900 text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+          <!-- Left Column: Offer & Direct Contact -->
+          <div class="lg:col-span-5 space-y-6">
+            <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-orange-400">Free Digital Drone Roof Inspection</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight">
+              Get Your Written Roof Quote Today
+            </h2>
+            <p class="text-slate-300 text-base leading-relaxed">
+              Schedule a free, zero-obligation 21-point inspection. You'll receive high-resolution roof photos, a line-item replacement or repair quote, and honest guidance on whether an insurance claim makes sense.
+            </p>
+
+            <div class="space-y-4 pt-2">
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-orange-500/15 border border-orange-400/30 text-orange-400 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400">24/7 Dispatch &amp; Office Line</span>
+                  <a href="tel:+15125550194" class="font-display font-extrabold text-xl text-white hover:text-orange-400 transition-colors">(512) 555-0194</a>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-white/10 text-orange-400 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400">Austin Headquarters</span>
+                  <span class="block text-sm font-semibold text-white">4810 Burnet Rd, Suite 210, Austin, TX 78756</span>
+                  <span class="block text-xs text-slate-400 mt-0.5">Mon–Sat: 7:00 AM – 7:00 PM • 24/7 Emergency Tarping</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: High-Contrast Conversion Form -->
+          <div class="lg:col-span-7">
+            <div class="bg-white text-slate-900 rounded-3xl p-6 sm:p-9 shadow-2xl">
+              <!-- Transferred Estimator Banner (Shown when user locks in estimate or pre-fills service) -->
+              <div id="transferred-specs-banner" class="hidden mb-6 rounded-2xl bg-orange-50 border border-orange-200 p-4">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-orange-700">Attached Project Specs</span>
+                  <button type="button" id="clear-specs-btn" class="text-xs font-semibold text-slate-500 hover:text-slate-800 underline">Clear</button>
+                </div>
+                <p id="transferred-specs-text" class="text-xs sm:text-sm font-bold text-slate-900 mt-1"></p>
+              </div>
+
+              <form id="final-quote-form" class="space-y-4" novalidate>
+                <!-- Urgency Selector inside Form -->
+                <div>
+                  <span class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-2">Priority Level</span>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <label class="cursor-pointer">
+                      <input type="radio" name="leadUrgency" value="Planned Inspection / Estimate" checked class="peer sr-only" />
+                      <div class="rounded-xl border border-slate-300 peer-checked:border-orange-600 peer-checked:bg-orange-50 px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-800 flex items-center justify-between">
+                        <span>Free Roof Inspection / Quote</span>
+                        <span class="text-orange-600">✓</span>
+                      </div>
+                    </label>
+                    <label class="cursor-pointer">
+                      <input type="radio" name="leadUrgency" value="Urgent Active Leak / Storm Damage" class="peer sr-only" />
+                      <div class="rounded-xl border border-slate-300 peer-checked:border-red-600 peer-checked:bg-red-50 px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-800 flex items-center justify-between">
+                        <span>Urgent Leak / Storm Damage</span>
+                        <span class="text-red-600">!</span>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="lead-name" class="block text-xs font-bold text-slate-700 mb-1">Full Name *</label>
+                    <input type="text" id="lead-name" required placeholder="Jordan Miller" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm text-slate-900 focus:outline-none focus:border-orange-600 focus:ring-2 focus:ring-orange-600/20" />
+                  </div>
+                  <div>
+                    <label for="lead-phone" class="block text-xs font-bold text-slate-700 mb-1">Mobile Phone (for SMS updates) *</label>
+                    <input type="tel" id="lead-phone" required placeholder="(512) 555-0148" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm text-slate-900 focus:outline-none focus:border-orange-600 focus:ring-2 focus:ring-orange-600/20" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div class="sm:col-span-2">
+                    <label for="lead-address" class="block text-xs font-bold text-slate-700 mb-1">Street Address or Neighborhood *</label>
+                    <input type="text" id="lead-address" required placeholder="1402 Barton Springs Rd" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm text-slate-900 focus:outline-none focus:border-orange-600 focus:ring-2 focus:ring-orange-600/20" />
+                  </div>
+                  <div>
+                    <label for="lead-zip" class="block text-xs font-bold text-slate-700 mb-1">ZIP Code *</label>
+                    <input type="text" id="lead-zip" required maxlength="5" inputmode="numeric" placeholder="78704" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm text-slate-900 focus:outline-none focus:border-orange-600 focus:ring-2 focus:ring-orange-600/20" />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="lead-service" class="block text-xs font-bold text-slate-700 mb-1">Service Needed</label>
+                  <select id="lead-service" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm font-medium text-slate-900 focus:outline-none focus:border-orange-600">
+                    <option value="Full Roof Replacement">Full Roof Replacement</option>
+                    <option value="Storm & Hail Restoration">Storm &amp; Hail Restoration (Insurance Claim)</option>
+                    <option value="Precision Roof Repair">Precision Roof Repair / Leak Stop</option>
+                    <option value="Standing Seam Metal Upgrade">Standing Seam Metal Roofing</option>
+                    <option value="Seamless Gutters / Commercial Roofing">6" Seamless Gutters / Commercial TPO</option>
+                  </select>
+                </div>
+
+                <p id="final-form-error" class="hidden text-xs font-bold text-red-600"></p>
+
+                <button type="submit" class="w-full rounded-xl bg-orange-600 hover:bg-orange-500 py-4 px-6 text-sm sm:text-base font-extrabold text-white shadow-lg shadow-orange-600/25 transition-all">
+                  Schedule My Free Drone Inspection &amp; Quote
+                </button>
+
+                <p class="text-[11px] text-slate-500 text-center">
+                  By submitting, you agree to receive an appointment confirmation via call or text. Zero spam, ever.
+                </p>
+              </form>
+
+              <!-- Realistic Confirmation State -->
+              <div id="final-form-success" class="hidden text-center py-6 space-y-4">
+                <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
+                  <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <h3 class="font-display font-extrabold text-2xl text-slate-900">Inspection Request Confirmed!</h3>
+                <p id="confirmation-message" class="text-sm text-slate-600 max-w-md mx-auto leading-relaxed"></p>
+                <div id="confirmation-summary-card" class="rounded-2xl bg-slate-50 border border-slate-200 p-4 text-left text-xs text-slate-700 max-w-md mx-auto space-y-1"></div>
+                <button type="button" id="reset-quote-form-btn" class="inline-flex items-center justify-center rounded-xl border border-slate-300 px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100">
+                  Submit Another Property
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- LOCAL US CONTRACTOR FOOTER WITH NAP & LICENSE DETAILS                 -->
+  <!-- ===================================================================== -->
+  <footer class="bg-slate-950 text-slate-400 border-t border-white/10 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/10">
+        <div>
+          <span class="font-display font-extrabold text-white text-lg tracking-tight">APEX SHIELD ROOFING</span>
+          <p class="text-xs leading-relaxed mt-3">
+            GAF Master Elite® &amp; Owens Corning Preferred Residential and Commercial Roofing Contractor serving Greater Austin &amp; Central Texas since 2008.
+          </p>
+          <p class="text-xs font-semibold text-slate-300 mt-3">RCAT Licensed #88412 • BBB A+ Accredited</p>
+        </div>
+
+        <div>
+          <h4 class="font-display font-bold text-white text-sm mb-3">Roofing Solutions</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#services" class="hover:text-orange-400 transition-colors">Full Architectural Roof Replacement</a></li>
+            <li><a href="#services" class="hover:text-orange-400 transition-colors">Hail &amp; Wind Insurance Restoration</a></li>
+            <li><a href="#services" class="hover:text-orange-400 transition-colors">24/7 Emergency Leak Repair</a></li>
+            <li><a href="#services" class="hover:text-orange-400 transition-colors">24-Gauge Standing Seam Metal</a></li>
+            <li><a href="#services" class="hover:text-orange-400 transition-colors">6" Seamless Gutters &amp; Commercial TPO</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-display font-bold text-white text-sm mb-3">Primary Service Areas</h4>
+          <ul class="space-y-2 text-xs">
+            <li>Austin &amp; Westlake Hills, TX</li>
+            <li>Round Rock &amp; Pflugerville, TX</li>
+            <li>Cedar Park &amp; Leander, TX</li>
+            <li>Georgetown &amp; Sun City, TX</li>
+            <li>Lakeway, Bee Cave &amp; Dripping Springs, TX</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-display font-bold text-white text-sm mb-3">Contact &amp; Dispatch</h4>
+          <address class="not-italic text-xs space-y-2">
+            <p class="text-white font-semibold">Apex Shield Roofing &amp; Exteriors LLC</p>
+            <p>4810 Burnet Rd, Suite 210, Austin, TX 78756</p>
+            <p>Direct: <a href="tel:+15125550194" class="text-orange-400 font-bold hover:underline">(512) 555-0194</a></p>
+            <p>Email: dispatch@apexshieldroofing.com</p>
+          </address>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>© 2026 Apex Shield Roofing &amp; Exteriors LLC. All rights reserved.</p>
+        <div class="flex items-center gap-5">
+          <a href="#roof-anatomy" class="hover:text-slate-300">50-Year Warranty Terms</a>
+          <a href="#cost-estimator" class="hover:text-slate-300">Financing Disclosures</a>
+          <a href="#quote-section" class="hover:text-slate-300">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- VANILLA JAVASCRIPT & GSAP SCROLLTRIGGER INTERACTIONS                  -->
+  <!-- ===================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // -------------------------------------------------------------------
+      // 1. Sticky Glass Navigation Pill Scroll Enhancement & Mobile Drawer
+      // -------------------------------------------------------------------
+      const glassNav = document.getElementById('glass-nav');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-nav-drawer');
+      const menuIconOpen = document.getElementById('menu-icon-open');
+      const menuIconClose = document.getElementById('menu-icon-close');
+
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 36) {
+          glassNav.classList.add('glass-nav-scrolled');
+        } else {
+          glassNav.classList.remove('glass-nav-scrolled');
+        }
+      }, { passive: true });
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isExpanded));
+        mobileDrawer.classList.toggle('hidden');
+        menuIconOpen.classList.toggle('hidden');
+        menuIconClose.classList.toggle('hidden');
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileDrawer.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          menuIconOpen.classList.remove('hidden');
+          menuIconClose.classList.add('hidden');
+        });
+      });
+
+      // -------------------------------------------------------------------
+      // 2. Hero Mode Toggle (Planned Replacement vs Active Leak / Storm)
+      // -------------------------------------------------------------------
+      const tabPlanned = document.getElementById('tab-planned');
+      const tabEmergency = document.getElementById('tab-emergency');
+      const panelPlanned = document.getElementById('panel-planned');
+      const panelEmergency = document.getElementById('panel-emergency');
+
+      function setHeroMode(mode) {
+        const isPlanned = mode === 'planned';
+        tabPlanned.setAttribute('aria-selected', String(isPlanned));
+        tabEmergency.setAttribute('aria-selected', String(!isPlanned));
+
+        if (isPlanned) {
+          tabPlanned.className = 'hero-mode-btn rounded-xl py-2.5 px-3 text-xs sm:text-sm font-bold transition-all bg-orange-600 text-white shadow-md';
+          tabEmergency.className = 'hero-mode-btn rounded-xl py-2.5 px-3 text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-white flex items-center justify-center gap-1.5';
+          panelPlanned.classList.remove('hidden');
+          panelEmergency.classList.add('hidden');
+        } else {
+          tabEmergency.className = 'hero-mode-btn rounded-xl py-2.5 px-3 text-xs sm:text-sm font-bold transition-all bg-red-600 text-white shadow-md flex items-center justify-center gap-1.5';
+          tabPlanned.className = 'hero-mode-btn rounded-xl py-2.5 px-3 text-xs sm:text-sm font-bold transition-all text-slate-300 hover:text-white';
+          panelEmergency.classList.remove('hidden');
+          panelPlanned.classList.add('hidden');
+        }
+      }
+
+      tabPlanned.addEventListener('click', () => setHeroMode('planned'));
+      tabEmergency.addEventListener('click', () => setHeroMode('emergency'));
+
+      // Hero ZIP Form -> Transfers ZIP & Service to Estimator & Final Form
+      const heroZipForm = document.getElementById('hero-zip-form');
+      const heroZipInput = document.getElementById('hero-zip-input');
+      const heroZipFeedback = document.getElementById('hero-zip-feedback');
+      const heroProjectType = document.getElementById('hero-project-type');
+
+      heroZipForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const zip = heroZipInput.value.trim();
+        if (zip && !/^\d{5}$/.test(zip)) {
+          heroZipFeedback.textContent = 'Please enter a valid 5-digit US ZIP code (e.g., 78746).';
+          heroZipFeedback.className = 'text-xs text-amber-300 font-semibold mt-1.5 min-h-[18px]';
+          heroZipInput.focus();
+          return;
+        }
+        if (zip) {
+          document.getElementById('lead-zip').value = zip;
+          heroZipFeedback.textContent = `✓ ZIP ${zip} verified! Local Austin crew & same-day drone scan available.`;
+          heroZipFeedback.className = 'text-xs text-emerald-300 font-semibold mt-1.5 min-h-[18px]';
+        }
+        const selectedType = heroProjectType.value;
+        const leadServiceSelect = document.getElementById('lead-service');
+        for (let i = 0; i < leadServiceSelect.options.length; i++) {
+          if (leadServiceSelect.options[i].text.includes(selectedType.split(' ')[0])) {
+            leadServiceSelect.selectedIndex = i;
+            break;
+          }
+        }
+        document.getElementById('cost-estimator').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // Hero Emergency Callback Form
+      const heroEmergencyForm = document.getElementById('hero-emergency-form');
+      const emergencyStatus = document.getElementById('emergency-form-status');
+      heroEmergencyForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const phone = document.getElementById('emergency-phone').value.trim();
+        const zip = document.getElementById('emergency-zip').value.trim();
+        if (!phone || !zip) {
+          emergencyStatus.textContent = 'Please enter both a callback phone number and street/ZIP.';
+          emergencyStatus.className = 'text-xs text-amber-300 font-semibold block';
+          return;
+        }
+        emergencyStatus.textContent = `✓ Priority alert sent to Austin On-Call Superintendent for ${zip}. Calling ${phone} within 10 mins.`;
+        emergencyStatus.className = 'text-xs text-emerald-300 font-bold block';
+        heroEmergencyForm.reset();
+      });
+
+      // -------------------------------------------------------------------
+      // 3. Services Category Filtering & "Pre-fill Quote" Action
+      // -------------------------------------------------------------------
+      const filterBtns = document.querySelectorAll('.service-filter-btn');
+      const serviceCards = document.querySelectorAll('.service-card');
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.serviceFilter;
+          filterBtns.forEach((b) => {
+            b.setAttribute('aria-pressed', 'false');
+            b.className = 'service-filter-btn rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-slate-300 transition-colors';
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.className = 'service-filter-btn rounded-xl px-4 py-2 text-xs sm:text-sm font-bold bg-slate-900 text-white shadow-sm transition-colors';
+
+          serviceCards.forEach((card) => {
+            const categories = card.dataset.category || '';
+            if (filter === 'all' || categories.includes(filter)) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      function attachSpecsToFinalForm(summaryString, serviceName) {
+        const banner = document.getElementById('transferred-specs-banner');
+        const bannerText = document.getElementById('transferred-specs-text');
+        const serviceSelect = document.getElementById('lead-service');
+
+        bannerText.textContent = summaryString;
+        banner.classList.remove('hidden');
+
+        if (serviceName) {
+          for (let i = 0; i < serviceSelect.options.length; i++) {
+            if (serviceSelect.options[i].value === serviceName || serviceSelect.options[i].text.includes(serviceName)) {
+              serviceSelect.selectedIndex = i;
+              break;
+            }
+          }
+        }
+        document.getElementById('quote-section').scrollIntoView({ behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('.prefill-quote-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const svc = btn.dataset.prefillService;
+          attachSpecsToFinalForm(`Selected Service: ${svc} • Includes Free 21-Point Drone Inspection`, svc);
+        });
+      });
+
+      document.getElementById('clear-specs-btn').addEventListener('click', () => {
+        document.getElementById('transferred-specs-banner').classList.add('hidden');
+        document.getElementById('transferred-specs-text').textContent = '';
+      });
+
+      // -------------------------------------------------------------------
+      // 4. Interactive 5-Layer Roof Anatomy Inspector
+      // -------------------------------------------------------------------
+      const anatomyData = {
+        1: {
+          badge: 'Layer 01 • Structural Foundation',
+          rating: 'IRC Wind Uplift Code',
+          title: '5/8" Heavy-Duty OSB / CDX Plywood Decking',
+          desc: 'We inspect 100% of exposed wood decking after tear-off, replace any moisture-softened planks, and ring-shank re-nail to modern Texas windstorm uplift standards.'
+        },
+        2: {
+          badge: 'Layer 02 • Valley & Eave Seal',
+          rating: 'ASTM D1970 Self-Sealing',
+          title: 'StormGuard® Ice & Water Shield Membrane',
+          desc: 'Rubberized bitumen barrier applied in all roof valleys, eaves, chimney flashings, and skylight perimeters—self-sealing around every nail penetration.'
+        },
+        3: {
+          badge: 'Layer 03 • Secondary Weather Barrier',
+          rating: '12x Tear Strength vs Felt',
+          title: 'High-Tensile Synthetic Breathable Underlayment',
+          desc: 'Non-asphaltic woven polymer shield that resists UV exposure, never wrinkles under shingles, and lets trapped attic humidity escape safely.'
+        },
+        4: {
+          badge: 'Layer 04 • Primary Armor',
+          rating: 'UL 2218 Class-4 Rated',
+          title: 'Class-4 SBS Polymer-Modified Shingles',
+          desc: 'Rubberized asphalt absorbs 2-inch hail impacts without granule fracturing and uses Dura Grip™ adhesive seals certified for 130 MPH hurricane-force winds.'
+        },
+        5: {
+          badge: 'Layer 05 • Airflow & Perimeter',
+          rating: 'Balanced NFA Ventilation',
+          title: 'Continuous Ridge Vent & 26-Gauge Steel Flashing',
+          desc: 'Exhausts trapped 140°F summer attic heat to prevent premature shingle baking and lower summer cooling bills.'
+        }
+      };
+
+      const svgLayerGroups = document.querySelectorAll('.roof-layer-group');
+      const stepBtns = document.querySelectorAll('.anatomy-step-btn');
+
+      function selectAnatomyLayer(layerNum) {
+        const info = anatomyData[layerNum];
+        if (!info) return;
+
+        svgLayerGroups.forEach((g) => {
+          g.classList.toggle('is-active', g.dataset.layer === String(layerNum));
+        });
+
+        stepBtns.forEach((btn) => {
+          const isMatch = btn.dataset.layerBtn === String(layerNum);
+          if (isMatch) {
+            btn.className = 'anatomy-step-btn is-selected w-full text-left rounded-2xl p-4 sm:p-5 border border-orange-500 bg-orange-500/15 transition-all';
+          } else {
+            btn.className = 'anatomy-step-btn w-full text-left rounded-2xl p-4 sm:p-5 border border-white/10 bg-white/[0.03] hover:bg-white/[0.07] transition-all';
+          }
+        });
+
+        document.getElementById('anatomy-badge').textContent = info.badge;
+        document.getElementById('anatomy-rating').textContent = info.rating;
+        document.getElementById('anatomy-title').textContent = info.title;
+        document.getElementById('anatomy-desc').textContent = info.desc;
+      }
+
+      svgLayerGroups.forEach((g) => {
+        g.addEventListener('click', () => selectAnatomyLayer(g.dataset.layer));
+        g.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectAnatomyLayer(g.dataset.layer);
+          }
+        });
+      });
+
+      stepBtns.forEach((btn) => {
+        btn.addEventListener('click', () => selectAnatomyLayer(btn.dataset.layerBtn));
+      });
+
+      // -------------------------------------------------------------------
+      // 5. Interactive Live Roof Cost & Scope Estimator
+      // -------------------------------------------------------------------
+      const sqftSlider = document.getElementById('roof-sqft-slider');
+      const sqftDisplay = document.getElementById('sqft-display');
+      const squaresDisplay = document.getElementById('squares-display');
+      const presetBtns = document.querySelectorAll('.sqft-preset-btn');
+      const materialBtns = document.querySelectorAll('.material-btn');
+      const pitchSelect = document.getElementById('roof-pitch-select');
+      const tearoffToggle = document.getElementById('tearoff-toggle');
+
+      let estimatorState = {
+        sqft: 2400,
+        material: 'Class-4 Impact Resistant Shingle',
+        ratePerSqft: 6.6,
+        warranty: '50-Year Golden Pledge® Warranty',
+        pitchMultiplier: 1.0,
+        pitchLabel: 'Standard Walkable Pitch (4/12 - 6/12)',
+        tearOff: true
+      };
+
+      function formatUSD(amount) {
+        return '$' + Math.round(amount / 100) * 100 === 0
+          ? '$0'
+          : '$' + (Math.round(amount / 100) * 100).toLocaleString('en-US');
+      }
+
+      function updateEstimator() {
+        const sqft = estimatorState.sqft;
+        const squares = (sqft / 100).toFixed(0);
+        sqftDisplay.textContent = sqft.toLocaleString('en-US');
+        squaresDisplay.textContent = squares;
+
+        const tearOffAddon = estimatorState.tearOff ? 0.65 : 0;
+        const baseCost = sqft * (estimatorState.ratePerSqft + tearOffAddon) * estimatorState.pitchMultiplier;
+        const lowEstimate = baseCost * 0.93;
+        const highEstimate = baseCost * 1.08;
+        const monthlyPayment = Math.round((lowEstimate * 1.04) / 84); // 84-month low-APR estimate
+
+        const formattedRange = `${formatUSD(lowEstimate)} – ${formatUSD(highEstimate)}`;
+        document.getElementById('estimate-range-display').textContent = formattedRange;
+        document.getElementById('estimate-monthly-display').textContent = `$${monthlyPayment}/mo`;
+
+        document.getElementById('summary-material').textContent = estimatorState.material;
+        document.getElementById('summary-sqft').textContent = `${sqft.toLocaleString('en-US')} sq ft (${squares} Squares)`;
+        document.getElementById('summary-pitch').textContent = `${estimatorState.pitchLabel.split(' (')[0]} • ${estimatorState.tearOff ? 'Full Tear-Off' : 'Overlay'}`;
+        document.getElementById('summary-warranty').textContent = estimatorState.warranty;
+
+        return formattedRange;
+      }
+
+      sqftSlider.addEventListener('input', () => {
+        estimatorState.sqft = Number(sqftSlider.value);
+        presetBtns.forEach((b) => {
+          const isMatch = Number(b.dataset.presetSqft) === estimatorState.sqft;
+          b.className = isMatch
+            ? 'sqft-preset-btn rounded-xl border-2 border-orange-600 bg-orange-50 py-2 px-3 text-xs font-bold text-orange-800 transition-colors'
+            : 'sqft-preset-btn rounded-xl border border-slate-200 bg-white hover:border-orange-500 py-2 px-3 text-xs font-semibold text-slate-700 transition-colors';
+        });
+        updateEstimator();
+      });
+
+      presetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = Number(btn.dataset.presetSqft);
+          sqftSlider.value = val;
+          estimatorState.sqft = val;
+          presetBtns.forEach((b) => {
+            b.className = 'sqft-preset-btn rounded-xl border border-slate-200 bg-white hover:border-orange-500 py-2 px-3 text-xs font-semibold text-slate-700 transition-colors';
+          });
+          btn.className = 'sqft-preset-btn rounded-xl border-2 border-orange-600 bg-orange-50 py-2 px-3 text-xs font-bold text-orange-800 transition-colors';
+          updateEstimator();
+        });
+      });
+
+      materialBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          materialBtns.forEach((b) => {
+            b.className = 'material-btn text-left rounded-2xl border border-slate-200 bg-white p-4 hover:border-orange-400 transition-all';
+          });
+          btn.className = 'material-btn is-selected text-left rounded-2xl border-2 border-orange-600 bg-orange-50/70 p-4 transition-all';
+
+          estimatorState.material = btn.dataset.material;
+          estimatorState.ratePerSqft = Number(btn.dataset.rate);
+          estimatorState.warranty = btn.dataset.warranty;
+          updateEstimator();
+        });
+      });
+
+      pitchSelect.addEventListener('change', () => {
+        estimatorState.pitchMultiplier = Number(pitchSelect.value);
+        estimatorState.pitchLabel = pitchSelect.options[pitchSelect.selectedIndex].dataset.label;
+        updateEstimator();
+      });
+
+      tearoffToggle.addEventListener('change', () => {
+        estimatorState.tearOff = tearoffToggle.checked;
+        updateEstimator();
+      });
+
+      document.getElementById('lock-estimate-btn').addEventListener('click', () => {
+        const range = updateEstimator();
+        const specSummary = `Ballpark ${range} • ${estimatorState.sqft.toLocaleString('en-US')} sq ft • ${estimatorState.material} (${estimatorState.tearOff ? 'Full Tear-Off' : 'Overlay'})`;
+        const mappedService = estimatorState.material.includes('Metal')
+          ? 'Standing Seam Metal Upgrade'
+          : 'Full Roof Replacement';
+        attachSpecsToFinalForm(specSummary, mappedService);
+      });
+
+      updateEstimator();
+
+      // -------------------------------------------------------------------
+      // 6. Interactive Before & After Split-Screen Comparison Slider
+      // -------------------------------------------------------------------
+      const baProjects = [
+        {
+          neighborhood: 'Westlake Hills, Austin TX',
+          title: 'Westlake Hail Restoration — GAF Timberline HDZ',
+          summary: 'Severe spring hail caused widespread granule loss and soft-metal denting. We documented 42 hail hits per square, secured full insurance approval, and installed a Charcoal Class-4 system in a single day.',
+          material: 'GAF Timberline AS II',
+          turnaround: '1 Day (8.5 Hours)',
+          size: '3,100 sq ft',
+          warranty: '50-Yr Golden Pledge',
+          beforeImg: 'https://plain-apac-prod-public.komododecks.com/202612/01/RlGFDHOSIhmC9H7ck0gd/image.webp',
+          afterImg: 'https://plain-apac-prod-public.komododecks.com/202612/01/kDvf5LbqJCvWaL2AuIQu/image.webp'
+        },
+        {
+          neighborhood: 'Teravista, Round Rock TX',
+          title: 'Round Rock 24-Gauge Standing Seam Metal Upgrade',
+          summary: 'Replaced an aging 18-year 3-tab shingle roof with Matte Charcoal 24-gauge Galvalume® standing seam panels—cutting attic heat by 22°F and qualifying for a 26% hail insurance discount.',
+          material: '24-Ga Standing Seam Steel',
+          turnaround: '2.5 Days',
+          size: '2,850 sq ft',
+          warranty: '40-Yr Kynar 500® Finish',
+          beforeImg: 'https://plain-apac-prod-public.komododecks.com/202612/01/rYO2pmbiSsnyUvC5HeTx/image.webp',
+          afterImg: 'https://plain-apac-prod-public.komododecks.com/202612/01/lSHpwUxATLTFYnfdP4dc/image.webp'
+        },
+        {
+          neighborhood: 'Twin Creeks, Cedar Park TX',
+          title: 'Cedar Park Straight-Line Wind Damage Tear-Off',
+          summary: '75 MPH straight-line thunderstorm gusts peeled back ridge caps and exposed OSB decking. Our rapid crew tarped within 40 minutes and completed a full Owens Corning Duration Storm® replacement.',
+          material: 'OC Duration Storm® Class-4',
+          turnaround: '1 Day (9 Hours)',
+          size: '2,600 sq ft',
+          warranty: '50-Yr Platinum Protection',
+          beforeImg: 'https://plain-apac-prod-public.komododecks.com/202612/01/on3NgnDvYXtnrLsDhriX/image.webp',
+          afterImg: 'https://plain-apac-prod-public.komododecks.com/202612/01/NCNZzPfzSYf5JZK8iZbr/image.webp'
+        }
+      ];
+
+      const baSliderBox = document.getElementById('ba-slider-box');
+      const baBeforeClip = document.getElementById('ba-before-clip');
+      const baDivider = document.getElementById('ba-divider');
+      let sliderPercent = 50;
+      let isDraggingSlider = false;
+
+      function setSliderPosition(percent) {
+        sliderPercent = Math.max(5, Math.min(95, percent));
+        baBeforeClip.style.clipPath = `inset(0 ${100 - sliderPercent}% 0 0)`;
+        baDivider.style.left = `${sliderPercent}%`;
+        baSliderBox.setAttribute('aria-valuenow', String(Math.round(sliderPercent)));
+      }
+
+      function updateSliderFromClientX(clientX) {
+        const rect = baSliderBox.getBoundingClientRect();
+        const relX = clientX - rect.left;
+        const pct = (relX / rect.width) * 100;
+        setSliderPosition(pct);
+      }
+
+      baSliderBox.addEventListener('mousedown', (e) => {
+        isDraggingSlider = true;
+        updateSliderFromClientX(e.clientX);
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isDraggingSlider) return;
+        updateSliderFromClientX(e.clientX);
+      });
+
+      window.addEventListener('mouseup', () => {
+        isDraggingSlider = false;
+      });
+
+      baSliderBox.addEventListener('touchstart', (e) => {
+        if (e.touches.length > 0) {
+          isDraggingSlider = true;
+          updateSliderFromClientX(e.touches[0].clientX);
+        }
+      }, { passive: true });
+
+      baSliderBox.addEventListener('touchmove', (e) => {
+        if (!isDraggingSlider || e.touches.length === 0) return;
+        updateSliderFromClientX(e.touches[0].clientX);
+      }, { passive: true });
+
+      baSliderBox.addEventListener('touchend', () => {
+        isDraggingSlider = false;
+      });
+
+      baSliderBox.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          setSliderPosition(sliderPercent - 5);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          setSliderPosition(sliderPercent + 5);
+        }
+      });
+
+      document.querySelectorAll('.ba-project-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const idx = Number(tab.dataset.projectIdx);
+          const proj = baProjects[idx];
+          if (!proj) return;
+
+          document.querySelectorAll('.ba-project-tab').forEach((t) => {
+            t.setAttribute('aria-selected', 'false');
+            t.className = 'ba-project-tab rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-slate-300 transition-colors';
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.className = 'ba-project-tab rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold bg-slate-900 text-white shadow-sm transition-colors';
+
+          document.getElementById('ba-neighborhood').textContent = proj.neighborhood;
+          document.getElementById('ba-title').textContent = proj.title;
+          document.getElementById('ba-summary').textContent = proj.summary;
+          document.getElementById('ba-material').textContent = proj.material;
+          document.getElementById('ba-turnaround').textContent = proj.turnaround;
+          document.getElementById('ba-size').textContent = proj.size;
+          document.getElementById('ba-warranty').textContent = proj.warranty;
+          const beforeImgEl = document.getElementById('ba-before-img');
+          const afterImgEl = document.getElementById('ba-after-img');
+          if (beforeImgEl && proj.beforeImg) {
+            beforeImgEl.src = proj.beforeImg;
+            beforeImgEl.alt = `Before — ${proj.title}`;
+          }
+          if (afterImgEl && proj.afterImg) {
+            afterImgEl.src = proj.afterImg;
+            afterImgEl.alt = `After — ${proj.title}`;
+          }
+          setSliderPosition(50);
+        });
+      });
+
+      // -------------------------------------------------------------------
+      // 7. Interactive Service Area Pills
+      // -------------------------------------------------------------------
+      const areaBtns = document.querySelectorAll('.area-pill-btn');
+      const areaStatus = document.getElementById('service-area-status');
+
+      areaBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const city = btn.dataset.city;
+          areaBtns.forEach((b) => {
+            b.className = 'area-pill-btn rounded-xl bg-white border border-slate-200 hover:border-orange-500 text-slate-700 px-3.5 py-2 text-xs font-semibold transition-colors';
+          });
+          btn.className = 'area-pill-btn rounded-xl bg-slate-900 text-white px-3.5 py-2 text-xs font-bold transition-colors';
+          areaStatus.innerHTML = `Local Crew Status for <strong>${city}</strong>: <strong class="text-emerald-700">2 Free Drone Inspection Slots Available Tomorrow</strong>`;
+        });
+      });
+
+      // -------------------------------------------------------------------
+      // 8. Final Quote Conversion Form & Realistic Confirmation State
+      // -------------------------------------------------------------------
+      const finalQuoteForm = document.getElementById('final-quote-form');
+      const finalFormError = document.getElementById('final-form-error');
+      const finalFormSuccess = document.getElementById('final-form-success');
+
+      finalQuoteForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('lead-name').value.trim();
+        const phone = document.getElementById('lead-phone').value.trim();
+        const address = document.getElementById('lead-address').value.trim();
+        const zip = document.getElementById('lead-zip').value.trim();
+        const service = document.getElementById('lead-service').value;
+        const urgency = document.querySelector('input[name="leadUrgency"]:checked').value;
+        const attachedSpecs = document.getElementById('transferred-specs-text').textContent.trim();
+
+        if (!name || !phone || !address || !/^\d{5}$/.test(zip)) {
+          finalFormError.textContent = 'Please complete your name, phone number, street address, and a valid 5-digit ZIP code.';
+          finalFormError.classList.remove('hidden');
+          return;
+        }
+
+        finalFormError.classList.add('hidden');
+        finalQuoteForm.classList.add('hidden');
+        document.getElementById('transferred-specs-banner').classList.add('hidden');
+        finalFormSuccess.classList.remove('hidden');
+
+        document.getElementById('confirmation-message').textContent =
+          `Thank you, ${name}. Our Central Texas scheduling coordinator is reviewing your property in ${zip} and will text/call ${phone} within 15 minutes to confirm your inspection window.`;
+
+        document.getElementById('confirmation-summary-card').innerHTML = `
+          <div><strong>Priority:</strong> ${urgency}</div>
+          <div><strong>Service:</strong> ${service}</div>
+          <div><strong>Property:</strong> ${address}, TX ${zip}</div>
+          ${attachedSpecs ? `<div><strong>Estimator Specs:</strong> ${attachedSpecs}</div>` : ''}
+        `;
+      });
+
+      document.getElementById('reset-quote-form-btn').addEventListener('click', () => {
+        finalQuoteForm.reset();
+        finalFormSuccess.classList.add('hidden');
+        finalQuoteForm.classList.remove('hidden');
+      });
+
+      // -------------------------------------------------------------------
+      // 9. Lightweight Native Animations (Zero LCP/FCP blocking)
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+        const counterObserver = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            const target = Number(el.dataset.target || 0);
+            const duration = 900;
+            const start = performance.now();
+            function tick(now) {
+              const progress = Math.min((now - start) / duration, 1);
+              const eased = 1 - Math.pow(1 - progress, 3);
+              el.textContent = Math.round(target * eased).toLocaleString('en-US');
+              if (progress < 1) requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+            obs.unobserve(el);
+          });
+        }, { threshold: 0.25 });
+
+        document.querySelectorAll('.stat-counter').forEach((c) => counterObserver.observe(c));
+      }
+    });
+  </script>
+</body>
+</html>
